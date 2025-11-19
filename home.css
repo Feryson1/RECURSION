@@ -1,0 +1,87 @@
+/* home.css */
+
+/* 1. Настройка Hero-секции на полную высоту экрана */
+.hero {
+    margin-top: 0; 
+    padding-top: 0; 
+    min-height: 100vh;
+}
+
+/* --- 2. Стили для RECURSION с ГЛИТЧЕМ --- */
+.recursion-style {
+    position: relative; 
+    display: inline-block; 
+    transition: transform 0.1s ease-out; 
+    
+    /* СМЕЩЕНИЕ: Увеличиваем отступ, чтобы опустить все элементы вниз */
+    margin-bottom: 100px; 
+    
+    animation: glitch-loop 5s infinite; 
+    line-height: 1; 
+}
+
+/* --- 3. ПОЛОСА ЗАГРУЗКИ --- */
+.loading-bar-container {
+    width: 90%; 
+    max-width: 800px; 
+    height: 30px; 
+    border: 3px solid var(--accent); 
+    
+    margin-bottom: 30px; 
+    
+    background: var(--bg-card); 
+    box-shadow: 0 0 15px rgba(0, 255, 100, 0.7); 
+
+    /* Центрирование контейнера */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.loading-bar {
+    height: 100%;
+    width: 0%; 
+    background: var(--accent); 
+    transition: width 0.1s linear; 
+}
+
+/* --- 4. ТЕКСТ-ПРИГЛАШЕНИЕ ПОД ПОЛОСОЙ --- */
+.protocol-prompt {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-decoration: none;
+    cursor: default; 
+    opacity: 0.7;
+    transition: color 0.2s, opacity 0.2s;
+    display: block;
+}
+
+/* 4.1 Активное состояние после загрузки */
+.protocol-prompt.ready {
+    color: var(--accent);
+    cursor: pointer;
+    opacity: 1;
+    animation: prompt-blink 1s infinite step-end; 
+}
+
+@keyframes prompt-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* --- 5. АНИМАЦИИ ГЛИТЧА --- */
+/* Анимация 'glitch-loop' (используется) */
+@keyframes glitch-loop {
+    0%, 45%, 55%, 100% {
+        transform: translate(0);
+        text-shadow: 0 0 12px rgba(0, 255, 100, 0.6);
+    }
+    48% {
+        transform: translate(5px, -5px);
+        text-shadow: -5px -5px 15px rgba(0, 255, 100, 1), 5px 5px 15px rgba(0, 255, 255, 0.6);
+    }
+    52% {
+        transform: translate(-4px, 4px);
+        text-shadow: 4px 4px 18px rgba(0, 255, 100, 1), -4px -4px 18px rgba(255, 255, 0, 0.7);
+    }
+}

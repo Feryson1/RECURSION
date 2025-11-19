@@ -1,0 +1,192 @@
+/* game_info.css */
+
+/* 0. Блокировка прокрутки и установка 100% высоты ТОЛЬКО для этой страницы */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Блокирует прокрутку для всей страницы */
+}
+
+/* 1. Адаптация hero-content для размещения контента */
+.hero {
+    /* Растягивает hero на всю высоту body */
+    height: 100%; 
+}
+
+.info-hero-content {
+    max-width: 1100px; 
+    width: 90%;
+    
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Центрирует содержимое по вертикали */
+    
+    /* Отключает центрирование текста, чтобы содержимое выравнивалось слева */
+    text-align: left; 
+    
+    /* Регулирует отступы, чтобы контент влез на экран */
+    padding-top: 100px; /* Отступ от шапки */
+    padding-bottom: 30px;
+
+	margin: 0 auto;
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.info-header {
+    /* Заголовок меньше, чем на главной странице */
+    font-size: 3.5rem; 
+    margin-bottom: 20px; /* Уменьшает отступ */
+    text-align: center;
+}
+
+/* --- ОСНОВНОЙ МАКЕТ --- */
+.game-info-layout {
+    display: grid;
+    /* Навигация 280px, Контент 1fr. */
+    grid-template-columns: 280px 1fr; 
+    gap: 30px; /* Уменьшаем gap */
+    width: 100%;
+    align-content: start; 
+    
+    /* Flex-grow заставляет сетку занимать всю оставшуюся высоту в info-hero-content */
+    flex-grow: 1; 
+    overflow: hidden; /* Предотвращает скроллинг Grid-контейнера */
+}
+
+/* --- 2. ЛЕВОЕ МЕНЮ (НАВИГАЦИЯ) --- */
+.menu-title {
+    /* Используем стили из stylo.css: section-title */
+    font-size: 1.1rem; 
+    color: var(--accent);
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-nav-links {
+    list-style: none;
+    padding: 0;
+}
+
+.info-nav-item { /* ИСПОЛЬЗУЕТСЯ ЭТОТ КЛАСС */
+    font-family: 'Orbitron', monospace; 
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    padding: 12px 15px; 
+    margin-bottom: 8px; 
+    cursor: pointer;
+    transition: all 0.2s;
+    
+    display: block; 
+    border: 1px solid var(--border); 
+    background: var(--bg-card); 
+}
+
+.info-nav-item:hover {
+    color: var(--accent-hover); 
+    text-shadow: var(--glow);
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(0, 255, 100, 0.4);
+}
+
+.info-nav-item.active {
+    color: var(--accent); 
+    background: var(--bg-secondary);
+    box-shadow: inset 0 0 10px var(--accent), 0 0 15px rgba(0, 255, 100, 0.5);
+    border-color: var(--accent);
+}
+
+.info-nav {
+    /* Заставляет меню занимать всю доступную высоту и скроллиться при необходимости */
+    height: 100%; 
+    max-height: 100%;
+    overflow-y: auto; 
+    padding-right: 15px; /* Отступ для полосы прокрутки */
+}
+
+
+/* --- 3. ПРАВЫЙ КОНТЕНТ (ДИНАМИЧЕСКИЙ БЛОК) --- */
+.info-content {
+    border: 2px solid var(--accent); 
+    padding: 30px; 
+    background: var(--bg-card); 
+    box-shadow: inset 0 0 15px rgba(0, 255, 100, 0.2);
+    position: relative;
+    
+    /* УДАЛЕНО: 'align-self: stretch;' (избыточно, это поведение по умолчанию) */
+    
+    /* Заставляем контент занимать всю доступную высоту и скроллиться */
+    height: 100%; 
+    max-height: 100%; 
+    overflow-y: auto; 
+    padding-bottom: 20px; /* Дополнительный отступ снизу */
+}
+
+.content-section {
+    display: none; 
+    animation: fadeIn 0.5s ease-out; 
+}
+
+.content-section.active {
+    display: block; 
+}
+
+.content-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 1.4rem; 
+    color: var(--accent); 
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    display: block; 
+    border-bottom: 2px solid var(--border); 
+    text-shadow: 0 0 8px var(--accent);
+}
+
+.content-text-block {
+    /* Используем стандартный моноширинный шрифт для текста терминала */
+    font-family: monospace; 
+    color: var(--text-secondary);
+    line-height: 1.7; 
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.data-point {
+    font-style: italic;
+    color: var(--text-primary); 
+    margin-top: 30px;
+    border-left: 3px solid var(--accent);
+    padding-left: 15px;
+    background: rgba(0, 255, 100, 0.08); 
+    padding: 15px;
+    box-shadow: inset 0 0 5px rgba(0, 255, 100, 0.2);
+}
+
+/* Кнопка "Дальше" */
+.next-button {
+    font-family: 'Orbitron', monospace;
+    background: var(--accent);
+    color: var(--bg-primary);
+    border: none;
+    padding: 10px 18px;
+    cursor: pointer;
+    float: right;
+    transition: background 0.2s, box-shadow 0.2s;
+}
+
+.next-button:hover {
+    background: var(--accent-hover);
+    color: var(--bg-primary);
+    box-shadow: 0 0 15px var(--accent-hover);
+}
+
+/* Скрывает полосы прокрутки для терминального стиля */
+.info-content::-webkit-scrollbar, .info-nav::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+    display: none;
+}

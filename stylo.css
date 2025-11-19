@@ -1,0 +1,231 @@
+/* ========== ТЕРМИНАЛ (ALIEN: ISOLATION vibe) ========== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* --- ЦВЕТОВАЯ СХЕМА  --- */
+	--color-background-primary: #010801;      /* Основной, самый темный фон body */
+    --color-background-secondary: #031003;    /* Фон для шапки (header) */
+    --color-background-card: #061606;         /* Фон карточек .post */
+    --color-background-gradient-start: #002a0a; /* Начальный цвет для градиента (hero) */
+    --color-background-data-point: rgba(0, 255, 100, 0.08); /* Фон для блока .data-point */
+
+    --color-accent-primary: #00ff9c;          /* Основной акцентный цвет (зеленый) */
+    --color-accent-hover: #F0F0F0;            /* Цвет при наведении (мягкий белый) */
+
+    --color-text-primary: #F0F0F0;            /* Основной цвет текста (мягкий, неяркий белый) */
+    --color-text-secondary: #DEDEDE;          /* Второстепенный цвет текста (приглушенный) */
+
+    --color-border: #0a3b1a;                  /* Цвет рамки и разделителей */
+	--bg-primary: #010801; /* Основной фон */
+    --bg-secondary: #031003; /* Фон для шапки */
+    --bg-card: #061606; /* Фон карточек .post */
+    --accent: #00ff9c; /* Основной цвет для логотипов и т.д. */
+    --accent-hover: white; /* Цвет при наведении */
+    --text-primary: white; /* Основной цвет текста */
+    --text-secondary: white; /* Второстепенный цвет текста */
+    --border: #0a3b1a; /* Цвет рамки */
+    --glow: 0 0 8px rgba(0, 255, 100, 0.3); /* Параметры свечения/тени */
+
+    /* --- ЭФФЕКТЫ --- */
+    --shadow-glow-accent: 0 0 8px rgba(0, 255, 100, 0.3);       /* Низкое свечение акцента */
+    --shadow-glow-mid: 0 0 12px rgba(0, 255, 100, 0.6);         /* Среднее свечение акцента */
+    --shadow-glow-high: 0 0 10px var(--color-accent-primary);   /* Сильное свечение акцента для hero-title */
+    --shadow-glow-inset: inset 0 0 5px rgba(0, 255, 100, 0.2);  /* Тень внутри .data-point */
+    --shadow-glow-card-inset: inset 0 0 12px rgba(0, 255, 100, 0.1); /* Тень внутри .post */
+}
+
+/* Лого рекурсии */
+@font-face {
+    font-family: 'Triangled tfb';
+    src: url('Triangled tfb.ttf') format('truetype');
+}
+
+body {
+    font-family: 'Orbitron', monospace;
+    background: var(--color-background-primary);
+    color: var(--color-text-primary);
+}
+
+/* Контейнер */
+.container { 
+    max-width: 1300px; 
+    margin: 0 auto; 
+	padding-top: 10px; 
+    padding-bottom: 10px;
+}
+
+.main .container {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+/* Шапка */
+.header {
+    position: fixed; 
+    top: 0; 
+    width: 100%;
+    background: var(--color-background-secondary);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-glow-accent); /* Свечение для шапки */
+    z-index: 100;
+}
+.nav {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    padding: 16px 10px; 
+}
+
+/* Стили для кликабельного логотипа */
+.logo a {
+    display: block; 
+    line-height: 1; 
+    text-decoration: none; 
+    color: inherit; 
+}
+
+.logo-text {
+    font-family: 'Triangled tfb', monospace;
+    font-size: 2.2rem;
+    color: var(--color-accent-primary);
+    letter-spacing: 3px;
+    text-shadow: var(--shadow-glow-mid); /* Свечение для логотипа */
+    animation: flicker 3s infinite;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links {
+    display: flex; 
+    list-style: none; 
+    gap: 48px;
+}
+.nav-links a {
+    color: var(--color-text-primary);
+    text-decoration: none; 
+    transition: .2s;
+}
+.nav-links a:hover {
+    color: var(--color-accent-hover);
+    text-shadow: var(--shadow-glow-accent); /* Свечение для активных ссылок */
+}
+
+/* Большая секция */
+.hero {
+    min-height: 100vh;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at 50% 30%, var(--color-background-gradient-start) 0%, var(--color-background-primary) 100%);
+    margin-top: 80px; 
+    position: relative; 
+    overflow: hidden;
+}
+.hero::before {
+    content: ""; 
+    position: absolute; 
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 255, 100, 0.05) 0 1px,
+        transparent 4px
+    );
+    pointer-events: none;
+}
+.hero-content { 
+    position: relative; 
+    z-index: 1; 
+    max-width: 800px; 
+}
+.hero-title {
+    font-size: 3rem; 
+    color: var(--color-accent-primary); 
+    text-shadow: var(--shadow-glow-high); /* Свечение для заголовка Hero */
+    animation: flicker 3s infinite;
+}
+
+/* Общий заголовок для секций */
+.section-title {
+    font-size: 24px;
+    color: var(--color-text-primary);
+    margin-bottom: 24px;
+}
+
+/* Записи */
+.main { 
+    padding: 4rem 0; 
+}
+.post {
+    background: var(--color-background-card);
+    border: 2px solid var(--color-border);
+    border-radius: 2px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow-glow-card-inset);
+    transition: .3s;
+}
+.post:hover {
+    box-shadow: var(--shadow-glow-accent); /* Свечение для эффекта наведения */
+    transform: translateY(-3px);
+}
+.post-title { 
+    color: var(--color-text-primary);
+    font-size: 2.2rem; 
+}
+.post-meta { 
+    color: var(--color-text-secondary);
+    font-size: 0.8rem; 
+    margin-bottom: 1rem; 
+}
+.post-content { 
+    color: var(--color-text-secondary);
+}
+
+/* Базовый стиль для RECURSION (используется для центральной надписи) */
+.recursion-style {
+    font-size: 5.2rem;
+    font-family: 'Triangled tfb', monospace;
+    color: var(--color-accent-primary);
+    letter-spacing: 3px; 
+    text-shadow: var(--shadow-glow-mid); /* Свечение для надписи RECURSION */
+    animation: flicker 3s infinite;
+}
+
+/* Мигание текста */
+@keyframes flicker {
+    50% { opacity: 0.8; }
+}
+
+/* КОНТЕЙНЕР DATA-POINT */
+.data-point {
+    font-style: italic;
+    color: var(--color-text-primary);
+    border-left: 3px solid var(--color-accent-primary);
+    padding-left: 15px;
+    background: var(--color-background-data-point);
+    padding: 15px;
+    box-shadow: var(--shadow-glow-inset);
+    margin: 1rem 0; /* Вертикальный отступ сверху и снизу */
+    overflow: hidden; /* Для правильного обтекания плавающих элементов */
+}
+
+/* ИЗОБРАЖЕНИЕ ВНУТРИ DATA-POINT */
+.data-point img {
+	max-width: 25%; /* Уменьшаем максимальную ширину изображения */
+	height: auto;  /* Сохраняем пропорции */
+	float: left; /* Используем float, чтобы текст обтекал изображение справа */
+    margin-right: 15px; /* Отступ справа от изображения */
+    border: 1px solid var(--color-accent-primary); /* Тонкая рамка */
+    box-shadow: var(--shadow-glow-inset); /* Тень */
+}
+
+.post-content h3 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.5rem;
+}

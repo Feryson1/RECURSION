@@ -1,0 +1,95 @@
+/* gallery.css */
+
+/* --- СТИЛИ ГАЛЕРЕИ (для страницы gallery.html) --- */
+
+/* Вступительный текст */
+.gallery-intro {
+    font-family: 'Orbitron', monospace;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    max-width: 800px;
+}
+
+/* ⭐️ НОВЫЕ СТИЛИ ДЛЯ ФИЛЬТРАЦИИ ⭐️ */
+.gallery-filters {
+    margin-bottom: 40px;
+    display: flex;
+    flex-wrap: wrap; /* Для мобильных устройств */
+    gap: 15px;
+}
+
+.filter-button {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    padding: 10px 15px;
+    border: 2px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.filter-button:hover {
+    background: rgba(0, 255, 156, 0.1); /* Легкое свечение фона при наведении */
+    color: var(--accent-hover);
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.filter-button.active {
+    /* Стиль для активной кнопки */
+    background: var(--accent); 
+    color: var(--bg-primary); /* Темный текст на акцентном фоне */
+    font-weight: bold;
+    box-shadow: 0 0 15px var(--accent);
+}
+/* ⭐️ КОНЕЦ СТИЛЕЙ ФИЛЬТРАЦИИ ⭐️ */
+
+/* Контейнер сетки галереи (Media Grid) */
+.media-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 20px;
+    margin-top: 30px;
+}
+
+/* Элемент галереи */
+.media-grid .gallery-item { 
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    padding: 10px;
+    box-shadow: var(--glow);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden; 
+}
+
+/* Эффект наведения */
+.media-grid .gallery-item:hover {
+    box-shadow: 0 0 15px var(--accent);
+    transform: translateY(-5px);
+}
+
+/* Стиль для изображений внутри галереи */
+.media-grid img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin-bottom: 10px;
+    opacity: 0.9;
+    /* Плавность при наведении */
+    transition: opacity 0.3s;
+}
+
+.media-grid .gallery-item:hover img {
+    opacity: 1;
+}
+
+/* Подпись под изображением */
+.caption {
+    font-family: 'Orbitron', monospace;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    text-align: center;
+    padding: 5px 0;
+}
